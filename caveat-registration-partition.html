@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="共有土地裁判分割之預告登記處理與訴訟告知——轉載效果、告知訴訟與抵押權移存之界線｜謝秉錡律師事務所">
+<title>共有土地裁判分割之預告登記處理與訴訟告知</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"Noto Serif TC","PingFang TC","Microsoft JhengHei",serif; background:#1a1a2e; color:#fff; overflow:hidden; height:100vh; }
+.slide-container { position:relative; width:100vw; height:100vh; }
+.slide { display:none; width:100vw; height:100vh; }
+.slide.active { display:flex; }
+.slide-img { align-items:center; justify-content:center; background:#11111f; }
+.slide-img img { max-width:100%; max-height:100vh; object-fit:contain; }
+.slide-text { background:#fff; color:#1a1a2e; flex-direction:column; align-items:flex-start; justify-content:flex-start; padding:5vh 6vw 10vh; overflow-y:auto; }
+.st-title { font-size:1.95rem; font-weight:700; color:#1a365d; margin-bottom:1.5vh; border-bottom:3px solid #d4af37; padding-bottom:.8vh; width:100%; }
+.st-body { width:100%; }
+.st-body p { font-size:1.06rem; line-height:1.8; margin-bottom:.85vh; color:#222; }
+.st-body p.star { color:#8a6a12; font-weight:600; background:#fdf8e8; border-left:4px solid #d4af37; padding:9px 14px; border-radius:4px; margin:1.1vh 0; }
+.tbl-wrap { overflow-x:auto; margin:1.1vh 0 1.8vh; }
+.st-body table { border-collapse:collapse; width:100%; font-size:.96rem; }
+.st-body th { background:#1a365d; color:#fff; padding:10px 14px; text-align:left; font-weight:600; white-space:nowrap; }
+.st-body td { padding:9px 14px; border-bottom:1px solid #e3e7ef; vertical-align:top; line-height:1.7; }
+.st-body tbody tr:nth-child(even) td { background:#f6f8fb; }
+.slide-text.cover { justify-content:center; align-items:center; text-align:center; background:#0f1e3c; color:#fff; }
+.cover-in { max-width:1020px; }
+.cover-in h1 { font-size:2.9rem; color:#f0d78c; letter-spacing:2px; line-height:1.45; margin-bottom:2vh; }
+.cover-sub { font-size:1.3rem; color:#cbd6ea; margin-bottom:4vh; }
+.cover-meta p { font-size:1.02rem; color:#a9b6cd; line-height:2; }
+.controls { position:fixed; bottom:0; left:0; right:0; background:rgba(26,26,46,.92); backdrop-filter:blur(8px); padding:12px 24px; display:flex; align-items:center; justify-content:space-between; z-index:100; border-top:1px solid rgba(255,255,255,.1); }
+.controls .info { font-size:.85rem; color:#aaa; }
+.controls .nav-btn { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); color:#fff; padding:8px 20px; border-radius:6px; cursor:pointer; font-size:.9rem; transition:background .2s; font-family:inherit; }
+.controls .nav-btn:hover { background:rgba(255,255,255,.18); }
+.controls .nav-btn:disabled { opacity:.3; cursor:default; }
+.progress { position:fixed; top:0; left:0; right:0; height:3px; background:rgba(255,255,255,.08); z-index:200; }
+.progress-bar { height:100%; background:linear-gradient(90deg,#c8a84b,#e8c84b); transition:width .3s ease; }
+.toc-toggle { position:fixed; top:16px; right:16px; background:rgba(26,26,46,.85); border:1px solid rgba(255,255,255,.15); color:#aaa; padding:8px 14px; border-radius:6px; cursor:pointer; font-size:.85rem; z-index:200; font-family:inherit; transition:color .2s; }
+.toc-toggle:hover { color:#fff; }
+.toc-panel { position:fixed; top:0; right:-360px; width:340px; height:100vh; background:rgba(20,20,36,.97); backdrop-filter:blur(12px); border-left:1px solid rgba(255,255,255,.08); z-index:300; overflow-y:auto; transition:right .35s ease; padding:60px 16px 24px; }
+.toc-panel.open { right:0; }
+.toc-panel h3 { font-size:.95rem; color:#c8a84b; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,.08); }
+.toc-item { display:block; padding:8px 12px; margin-bottom:4px; border-radius:4px; cursor:pointer; font-size:.82rem; color:#bbb; transition:background .15s,color .15s; border:none; background:none; width:100%; text-align:left; font-family:inherit; }
+.toc-item:hover { background:rgba(200,168,75,.12); color:#fff; }
+.toc-item.active { background:rgba(200,168,75,.2); color:#c8a84b; font-weight:600; }
+.toc-overlay { position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,.4); z-index:250; display:none; }
+.toc-overlay.show { display:block; }
+.key-hint { position:fixed; bottom:70px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,.6); color:#888; padding:6px 18px; border-radius:20px; font-size:.75rem; z-index:50; pointer-events:none; opacity:0; transition:opacity .5s; }
+.key-hint.show { opacity:1; }
+@media (max-width:768px) {
+  .controls .info { font-size:.72rem; }
+  .controls .nav-btn { padding:6px 12px; font-size:.8rem; }
+  .toc-panel { width:290px; right:-310px; }
+  .st-title { font-size:1.5rem; }
+  .st-body p { font-size:.98rem; }
+  .st-body table { font-size:.85rem; }
+  .cover-in h1 { font-size:1.9rem; }
+  .cover-sub { font-size:1.05rem; }
+  .cover-meta p { font-size:.9rem; }
+}
+</style>
+</head>
+<body>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+<div class="slide-container" id="slideContainer">
+<div class="slide slide-text cover" data-title="預告登記與共有物分割"><div class="cover-in"><h1>預告登記與共有物分割</h1><p class="cover-sub">——轉載效果、告知訴訟與抵押權移存之界線</p><div class="cover-meta"><p>訴訟告知與轉載之實務判斷</p><p>以核實後判決與現行法條為基礎｜澄清三個常見誤解</p><p>謝秉錡律師事務所　｜　2026 年 12 月 6 日</p></div></div></div><div class="slide slide-text" data-title="關鍵問題"><div class="st-title">關鍵問題</div><div class="st-body"><p>來源： TaiLexi 對話記錄（已核實）</p><p>共有土地載有預告登記，進行裁判分割時，<br>是否必須對預告登記權利人為訴訟告知？</p><p>本案情境</p><p>甲將其應有部分出賣予乙，並辦畢預告登記，<br>但所有權移轉登記尚未完成。<br><br>現在共有人起訴請求裁判分割該土地。</p><p>兩個層次</p><p>① 實體上：預告登記在分割後如何處理？<br><br>② 程序上：權利人要不要被告知、如何告知？<br><br>兩者邏輯不同，混在一起談容易失焦。</p><p>先講結論：預告登記本來就跟著登記名義人走，不需要類推抵押權。</p></div></div><div class="slide slide-img" data-title="實務痛點：裁判分割的兩層疑問"><img src="slides/caveat-registration-partition/page03.jpg" alt="第 3 頁：實務痛點：裁判分割的兩層疑問"></div><div class="slide slide-text" data-title="帶走一句話"><div class="st-title">帶走一句話</div><div class="st-body"><p>法條：土地法 §79-1Ⅲ、民法 §824-1Ⅱ</p><p>預告登記依土地法第 79 條之 1 第 3 項，<br>隨裁判分割轉載於原登記名義人所分得部分；<br>無須類推抵押權移存規定。</p><p>收穫：</p><p>告知訴訟不是法定義務，但成本低、可收程序安定之效。</p><p>記憶口訣</p><p>抵押權「非告知不可」；預告登記「告知是保險」。</p></div></div><div class="slide slide-text" data-title="三個常見誤解"><div class="st-title">三個常見誤解</div><div class="st-body"><p>來源：核實後素材 §二</p><div class="tbl-wrap"><table><thead><tr><th>誤解</th><th>正確理解</th></tr></thead><tbody><tr><td>預告登記等於抵押權，權利人非告知不可</td><td>法律強制告知的對象是抵押權人；預告登記權利人無此強制規定</td></tr><tr><td>要讓預告登記只留原設定人，必須類推 §824-1 但書</td><td>土地法 §79-1Ⅲ 已有明文，效果實質相同，無法律漏洞即無類推餘地</td></tr><tr><td>未告知會使分割判決違法或預告登記消滅</td><td>轉載效果依法律當然發生，不因有無告知而改變</td></tr></tbody></table></div><p>法律用語是「得」告知，不是「應」告知（民事訴訟法第 65 條第 1 項）。</p></div></div><div class="slide slide-img" data-title="三大常見誤解一次澄清"><img src="slides/caveat-registration-partition/page06.jpg" alt="第 6 頁：三大常見誤解一次澄清"></div><div class="slide slide-text" data-title="預告登記的本質"><div class="st-title">預告登記的本質</div><div class="st-body"><p>一手：全國法規資料庫 土地法 §79-1</p><p>保全的是債權請求權</p><p>土地法第 79 條之 1 第 1 項：<br>保全土地權利移轉、消滅、內容變更或附條件期限之請求權。<br><br>它不是物權，也不是抵押權；效力範圍本來只及於登記名義人的權利。</p><p>裁判分割擋不住</p><p>土地法第 79 條之 1 第 3 項：<br>「預告登記，對於因徵收、法院判決或強制執行而為新登記，無排除之效力。」<br><br>所以裁判分割可以進行，分割後登記機關仍應轉載該限制登記事項。</p><p>關鍵：預告登記「本來就只留在原登記名義人分得的那筆」。</p></div></div><div class="slide slide-text" data-title="抵押權的不同邏輯"><div class="st-title">抵押權的不同邏輯</div><div class="st-body"><p>一手：民法 §868、§824-1</p><p>① 不可分性</p><p>民法第 868 條：<br>抵押之不動產如經分割，抵押權不因此受影響。<br><br>應有部分抽象存在於共有物全部，分割後原則上按原應有部分轉載於各宗土地。</p><p>② 他共有人吃虧</p><p>其他共有人分得的土地也背負抵押權，形成物上保證人風險。<br><br>這正是立法者要設例外調整的原因。</p><p>③ 但書移存</p><p>民法第 824 條之 1 第 2 項但書：<br>權利人同意、已參加訴訟、或經告知而未參加者，抵押權移存於抵押人分得部分。</p><p>抵押權的告知訴訟是「法定要件」；預告登記的轉載不依賴告知。</p></div></div><div class="slide slide-img" data-title="規範基礎：土地法 §79-1 與民法 §824-1"><img src="slides/caveat-registration-partition/page09.jpg" alt="第 9 頁：規範基礎：土地法 §79-1 與民法 §824-1"></div><div class="slide slide-text" data-title="預告登記 vs 抵押權"><div class="st-title">預告登記 vs 抵押權</div><div class="st-body"><p>來源：核實後素材 §四</p><div class="tbl-wrap"><table><thead><tr><th>比較項目</th><th>預告登記</th><th>抵押權</th></tr></thead><tbody><tr><td>權利性質</td><td>債權請求權之保全</td><td>物權</td></tr><tr><td>分割後轉載</td><td>依土地法 §79-1Ⅲ 轉載於原登記名義人分得部分</td><td>依 §868 不可分性，按原應有部分轉載於各宗土地</td></tr><tr><td>告知訴訟</td><td>無強制規定；得告知，建議為之</td><td>§824-1Ⅱ3款為法定要件，非告知不移存</td></tr><tr><td>類推但書</td><td>無漏洞，不宜類推</td><td>本身即為但書規範對象</td></tr></tbody></table></div><p>結論：不要把預告登記當成抵押權操作。</p></div></div><div class="slide slide-img" data-title="核心法理剖析：轉載與移存之界線"><img src="slides/caveat-registration-partition/page11.jpg" alt="第 11 頁：核心法理剖析：轉載與移存之界線"></div><div class="slide slide-text" data-title="為什麼不宜類推"><div class="st-title">為什麼不宜類推</div><div class="st-body"><p>來源：核實後素材 §四</p><p>無法律漏洞</p><p>類推適用以「法律應規定而未規定」為前提。<br><br>預告登記的轉載效果，土地法 §79-1Ⅲ 已有明文，效果與抵押權但書實質相同。</p><p>規範目的不同</p><p>抵押權但書保障抵押權人的程序權，並兼顧他共有人利益。<br><br>預告登記權利人不是物權人，其請求權本就不因分割受影響。</p><p>硬類推有風險</p><p>若類推 §824-1Ⅲ 的準用規定，可能使預告登記請求權變成對價金的質權。<br><br>這顯非土地法 §79-1 的規範意旨。</p><p>正確寫法：依土地法 §79-1Ⅲ 請求轉載，不要寫「請類推適用 §824-1 但書」。</p></div></div><div class="slide slide-text" data-title="判決理由怎麼寫"><div class="st-title">判決理由怎麼寫</div><div class="st-body"><p>見：屏東地院 114 潮簡 143（全文核實）</p><p>法院見解摘錄</p><p>「被告楊慶順就系爭土地之應有部分經本件裁判分割後，其權利即集中於分割後取得部分，<br>此乃原有權利形態上之變更，應為上揭預告登記之效力所及，是……限制登記事項自應轉載於<br>被告楊慶順分割後取得之土地部分。」</p><p>撰狀建議</p><p>「系爭土地應有部分設有預告登記（請求權人○○○），依土地法第 79 條之 1 第 3 項規定，<br>分割後該預告登記應轉載於原登記名義人所分得之部分。」<br><br>同時聲請依民事訴訟法第 65 條、第 66 條對其為訴訟告知。</p><p>讓判決理由明確交代轉載範圍，地政機關辦理分割登記時較無爭議。</p></div></div><div class="slide slide-text" data-title="案例一：屏東 114 潮簡 143"><div class="st-title">案例一：屏東 114 潮簡 143</div><div class="st-body"><p>一手：司法院裁判書系統（全文核實）</p><p>事實</p><p>共有土地應有部分設有預告登記（請求權人楊左銘，義務人楊慶順）。<br><br>裁判分割後，楊慶順之權利集中於分得部分。</p><p>法院判斷</p><p>權利形態變更為預告登記效力所及，限制登記事項應轉載於分割後取得之土地。<br><br>同判決並處理抵押權：抵押權人經告知未參加，依 §824-1Ⅱ3款移存。</p><p>這則判決同時示範了「預告登記轉載」與「抵押權移存」兩條路徑。</p></div></div><div class="slide slide-text" data-title="案例二：新北 102 重訴 317"><div class="st-title">案例二：新北 102 重訴 317</div><div class="st-body"><p>一手：司法院裁判書系統（全文核實）</p><p>法院判斷</p><p>693、702、714、733 地號以黃金玉名義辦畢預告登記。<br><br>法院認受預告登記之不利益不應由其他共有人承受，將該等土地分割歸黃金玉之繼承人。</p><p class="star">★ 引註修正</p><p>原判決係依新莊地政事務所函覆，引「土地法第 97 條之 1 及土地登記規則第 146 條」處理轉載。<br><br>並非直接引土地法第 79 條之 1 第 3 項；結論相同，但條號不可混淆。</p><p>引用判決時，要引判決實際使用的條號，不要事後替它改寫依據。</p></div></div><div class="slide slide-text" data-title="案例三：當事人適格"><div class="st-title">案例三：當事人適格</div><div class="st-body"><p>高院 104 上 372；95 年法律座談會提案 11</p><p>高院 104 上 372</p><p>預告登記請求權係為保全私法上請求權之公法上請求權，所保全者為債權性質。<br><br>受讓人未取得所有權，登記名義人仍為共有人，得起訴分割。</p><p>95 年法律座談會</p><p>研討結果採乙說：受讓人辦畢預告登記，於移轉登記完成前仍非共有人，其訴請分割共有物為當事人不適格。<br><br>【二手：LawPlayer 轉載司法院法令判解系統】</p><p>被告列登記共有人；預告登記權利人以訴訟告知方式通知。</p></div></div><div class="slide slide-text" data-title="案例四：兩類受告知人"><div class="st-title">案例四：兩類受告知人</div><div class="st-body"><p>新北 112 訴 526；最高法院 113 台上 1706</p><p>新北 112 訴 526</p><p>抵押權人經原告聲請告知、法院通知，未具狀表示參加，依 §824-1Ⅱ 移存。<br><br>★ 同案亦將「預告登記請求權人」列為受告知人，足證實務上亦可能告知預告登記權利人。</p><p>最高法院 113 台上 1706</p><p>調整抵押標的物不可分性，須以抵押權人參與訴訟、陳述意見之程序權保障為正當性基礎。<br><br>【版本注意】該判決就 96 年分割裁判、修正前土地登記規則 §107 論述，非直接適用現行 §824-1Ⅱ3款。</p><p>程序權保障是法理，不是「預告登記也必須告知」的構成要件。</p></div></div><div class="slide slide-img" data-title="實務見解彙總：三則判決的路徑"><img src="slides/caveat-registration-partition/page18.jpg" alt="第 18 頁：實務見解彙總：三則判決的路徑"></div><div class="slide slide-text" data-title="訴訟告知五步驟"><div class="st-title">訴訟告知五步驟</div><div class="st-body"><p>法條：民事訴訟法 §65、§66、§67</p><p>01　查證明確</p><p>調閱土地登記謄本，確認請求權人姓名、地址與保全內容</p><p>→</p><p>02　撰聲請狀</p><p>載明案號、股別、告知對象與理由，附土地登記謄本</p><p>→</p><p>03　送達他造</p><p>書狀提出法院，繕本送達其他共有人（§66Ⅱ）</p><p>→</p><p>04　法院送達</p><p>由法院送達第三人，通知其得於一定期間內參加訴訟</p><p>→</p><p>05　追蹤参加</p><p>不参加或逾期者，依 §67 視為已参加</p><p>成本只有一份書狀、一次送達；換來的是程序安定與判決理由清楚。</p></div></div><div class="slide slide-img" data-title="訴訟告知五步驟"><img src="slides/caveat-registration-partition/page20.jpg" alt="第 20 頁：訴訟告知五步驟"></div><div class="slide slide-text" data-title="當事人檢查表"><div class="st-title">當事人檢查表</div><div class="st-body"><p>來源：核實後素材 §六</p><div class="tbl-wrap"><table><thead><tr><th>檢查項目</th><th>確認</th></tr></thead><tbody><tr><td>已調閱土地登記謄本，確認預告登記請求權人？</td><td>□</td></tr><tr><td>已確認預告登記保全的是何種請求權？</td><td>□</td></tr><tr><td>已聲請對預告登記權利人為訴訟告知（建議）？</td><td>□</td></tr><tr><td>抵押權人是否已經告知？（法定要件，不能漏）</td><td>□</td></tr><tr><td>判決理由是否載明依土地法 §79-1Ⅲ 轉載？</td><td>□</td></tr><tr><td>被告是否列登記共有人，而非預告登記權利人？</td><td>□</td></tr></tbody></table></div><p>真正不能漏的是抵押權人的告知訴訟。</p></div></div><div class="slide slide-img" data-title="實戰 Check-list：當事人檢查表"><img src="slides/caveat-registration-partition/page22.jpg" alt="第 22 頁：實戰 Check-list：當事人檢查表"></div><div class="slide slide-text" data-title="法學誠信：不引用的判決"><div class="st-title">法學誠信：不引用的判決</div><div class="st-body"><p>來源：核實後素材 §五之 7</p><p>主文經廢棄</p><p>高院台南分院 113 上 255、高院台中分院 109 上 206：<br>主文均含「原判決廢棄」，未完成廢棄範圍、理由指向、發回結果五項檢查，本簡報不引用其見解。</p><p>未逐字核實</p><p>高院高雄分院 100 上 31、桃園地院 102 重訴 242：<br>裁判存在且案由為分割共有物，但未逐字核實其抵押權告知見解，不列為主要依據。</p><p>裁判字號存在 ≠ 見解可用；引用前須調原文核實。</p></div></div><div class="slide slide-text" data-title="來源清單"><div class="st-title">來源清單</div><div class="st-body"><p>來源分級：一手優先</p><p>【一手】</p><p>全國法規資料庫：土地法 §79-1、民法 §824-1、民事訴訟法 §65–67、土地登記規則 §146。<br><br>司法院裁判書系統：屏東 114 潮簡 143、新北 102 重訴 317、高院 104 上 372、新北 112 訴 526、最高法院 113 台上 1706。</p><p>【二手】</p><p>LawPlayer 轉載司法院法令判解系統：95 年法律座談會民事類提案第 11 號。<br><br>【未經一手核實／不引用】高院台南 113 上 255、台中 109 上 206、高雄 100 上 31、桃園 102 重訴 242。</p><p>原始素材為 TaiLexi AI 對話記錄，業經逐筆核實與修正。</p></div></div><div class="slide slide-text" data-title="預告登記依土地法第 79 條之 1 第 3 項
+隨分割轉載，不須類推抵押權；
+告知非強制，但值得做。"><div class="st-title">預告登記依土地法第 79 條之 1 第 3 項
+隨分割轉載，不須類推抵押權；
+告知非強制，但值得做。</div><div class="st-body"><p>有一個行動：先調謄本、再聲請告知、判決理由寫清楚轉載範圍。</p><p>謝秉錡律師事務所　｜　2026.12.06</p></div></div>
+</div>
+<div class="key-hint" id="keyHint">← → 方向鍵切換 · T 開啟目錄 · Esc 關閉</div>
+<button class="toc-toggle" id="tocToggle" onclick="toggleToc()">☰ 目錄</button>
+<div class="toc-overlay" id="tocOverlay" onclick="closeToc()"></div>
+<div class="toc-panel" id="tocPanel"><h3>📋 幻燈片目錄（共 25 頁）</h3>
+<button class="toc-item active" onclick="goTo(0)">第1頁 · 預告登記與共有物分割</button><button class="toc-item" onclick="goTo(1)">第2頁 · 關鍵問題</button><button class="toc-item" onclick="goTo(2)">第3頁 · 實務痛點：裁判分割的兩層疑問</button><button class="toc-item" onclick="goTo(3)">第4頁 · 帶走一句話</button><button class="toc-item" onclick="goTo(4)">第5頁 · 三個常見誤解</button><button class="toc-item" onclick="goTo(5)">第6頁 · 三大常見誤解一次澄清</button><button class="toc-item" onclick="goTo(6)">第7頁 · 預告登記的本質</button><button class="toc-item" onclick="goTo(7)">第8頁 · 抵押權的不同邏輯</button><button class="toc-item" onclick="goTo(8)">第9頁 · 規範基礎：土地法 §79-1 與民法 §824-1</button><button class="toc-item" onclick="goTo(9)">第10頁 · 預告登記 vs 抵押權</button><button class="toc-item" onclick="goTo(10)">第11頁 · 核心法理剖析：轉載與移存之界線</button><button class="toc-item" onclick="goTo(11)">第12頁 · 為什麼不宜類推</button><button class="toc-item" onclick="goTo(12)">第13頁 · 判決理由怎麼寫</button><button class="toc-item" onclick="goTo(13)">第14頁 · 案例一：屏東 114 潮簡 143</button><button class="toc-item" onclick="goTo(14)">第15頁 · 案例二：新北 102 重訴 317</button><button class="toc-item" onclick="goTo(15)">第16頁 · 案例三：當事人適格</button><button class="toc-item" onclick="goTo(16)">第17頁 · 案例四：兩類受告知人</button><button class="toc-item" onclick="goTo(17)">第18頁 · 實務見解彙總：三則判決的路徑</button><button class="toc-item" onclick="goTo(18)">第19頁 · 訴訟告知五步驟</button><button class="toc-item" onclick="goTo(19)">第20頁 · 訴訟告知五步驟</button><button class="toc-item" onclick="goTo(20)">第21頁 · 當事人檢查表</button><button class="toc-item" onclick="goTo(21)">第22頁 · 實戰 Check-list：當事人檢查表</button><button class="toc-item" onclick="goTo(22)">第23頁 · 法學誠信：不引用的判決</button><button class="toc-item" onclick="goTo(23)">第24頁 · 來源清單</button><button class="toc-item" onclick="goTo(24)">第25頁 · 預告登記依土地法第 79 條之 1 第 3 項
+隨分割轉載，不須類推抵押權；
+告知非強制，但值得做。</button>
+</div>
+<div class="controls">
+  <div class="info"><span id="currentPage">1</span> / <span id="totalPages">25</span> &nbsp;·&nbsp; 共有土地裁判分割之預告登記處理與訴訟告知</div>
+  <div><button class="nav-btn" id="prevBtn" onclick="prevSlide()">‹ 上一頁</button>
+  <button class="nav-btn" id="nextBtn" onclick="nextSlide()">下一頁 ›</button></div>
+</div>
+<script>
+const TOTAL = 25;
+const DOC_TITLE = "共有土地裁判分割之預告登記處理與訴訟告知";
+let current = 0;
+const slidesEl = document.querySelectorAll('.slide');
+const progressBar = document.getElementById('progressBar');
+const currentPage = document.getElementById('currentPage');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+function updateSlide() {
+  slidesEl.forEach((el,i)=>el.classList.toggle('active', i===current));
+  currentPage.textContent = current+1;
+  progressBar.style.width = ((current+1)/TOTAL*100)+'%';
+  prevBtn.disabled = current===0;
+  nextBtn.disabled = current===TOTAL-1;
+  document.title = (current+1)+'/'+TOTAL+' · '+DOC_TITLE;
+  document.querySelectorAll('.toc-item').forEach((el,i)=>{el.classList.toggle('active', i===current);});
+}
+function nextSlide() { if(current<TOTAL-1){ current++; updateSlide(); } }
+function prevSlide() { if(current>0){ current--; updateSlide(); } }
+function goTo(n) { current=n; updateSlide(); closeToc(); }
+function toggleToc() { document.getElementById('tocPanel').classList.toggle('open'); document.getElementById('tocOverlay').classList.toggle('show'); }
+function closeToc() { document.getElementById('tocPanel').classList.remove('open'); document.getElementById('tocOverlay').classList.remove('show'); }
+document.addEventListener('keydown', function(e) {
+  if(e.key==='ArrowLeft'||e.key==='PageUp') prevSlide();
+  else if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ') { e.preventDefault(); nextSlide(); }
+  else if(e.key==='t'||e.key==='T') toggleToc();
+  else if(e.key==='Escape') closeToc();
+  else if(e.key==='Home') { current=0; updateSlide(); }
+  else if(e.key==='End') { current=TOTAL-1; updateSlide(); }
+});
+let touchStartX=0;
+document.addEventListener('touchstart', e=>{touchStartX=e.changedTouches[0].screenX;});
+document.addEventListener('touchend', e=>{
+  const diff=touchStartX-e.changedTouches[0].screenX;
+  if(Math.abs(diff)>50){ if(diff>0) nextSlide(); else prevSlide(); }
+});
+setTimeout(()=>document.getElementById('keyHint').classList.add('show'),2000);
+setTimeout(()=>document.getElementById('keyHint').classList.remove('show'),8000);
+// 深層連結：可用 #p=N 直接開啟第 N 頁
+function readHash() {
+  const m = location.hash.match(/p=(\\d+)/);
+  if (m) { const v = parseInt(m[1],10)-1; if (v>=0 && v<TOTAL) current = v; }
+}
+window.addEventListener('hashchange', ()=>{ readHash(); updateSlide(); });
+readHash();
+updateSlide();
+</script>
+</body>
+</html>
